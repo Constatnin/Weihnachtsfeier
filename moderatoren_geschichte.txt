@@ -1,0 +1,160 @@
+OPERATION WEIHNACHTSMANN
+Moderationsskript für die Weihnachtsfeier
+
+
+VOR DEM SPIEL
+
+[Leinwand öffnen und eine neue Runde einrichten. Warten, bis beide Lehrkräfte
+mit ihren Computern beigetreten sind.]
+
+MODERATION:
+Es ist Heiligabend am Nordpol. Der Weihnachtsmann steht schon startklar bei
+seinem Schlitten. Die Geschenke sind geladen, die Rentiere scharren mit den
+Hufen – eigentlich könnte es jetzt losgehen.
+
+[Kurze Pause.]
+
+Doch gerade eben ist etwas Schreckliches passiert: Byte, der freche
+Informatik-Elf, hat das Weihnachtsprogramm sabotiert!
+
+Die Geschenke sind durcheinander, die Flugroute ist unvollständig und sogar
+die Rentiere sind sich nicht mehr sicher, wo es langgeht. Der Weihnachtsmann
+hat nur noch ein kleines Zeitfenster, bevor der Start verpasst ist.
+
+Zum Glück sind heute zwei Lehrkräfte hier, die Weihnachten retten können.
+Begrüßen wir unsere beiden Kandidatinnen und Kandidaten!
+
+[Namen der beiden Lehrkräfte nennen und Applaus abwarten.]
+
+Beide treten an ihrem eigenen Computer an. Auf der Leinwand verfolgen wir
+live, wie viele Aufgaben schon gelöst sind.
+
+[Bei Informatik:]
+Im Weihnachtsprogramm stecken sechs Fehler. Wer zuerst alle sechs findet und
+den Code erfolgreich prüfen lässt, rettet Weihnachten!
+
+[Bei Mathematik:]
+Es warten vier Matheaufgaben aus Analysis und Wahrscheinlichkeit. Papier,
+Stift und Taschenrechner liegen bereit. Die Lehrkräfte rechnen selbst und
+tragen ihre Ergebnisse anschließend auf der Webseite ein. Wer zuerst alle
+vier Aufgaben richtig gelöst hat, rettet Weihnachten!
+
+[Bei beiden Fächern:]
+Also: genau hinschauen, ruhig bleiben und Byte nicht unterschätzen!
+
+
+COUNTDOWN
+
+MODERATION:
+Lehrkräfte, seid ihr bereit? Publikum, seid ihr bereit?
+
+[Auf die Leinwand und die beiden Lehrkräfte zeigen.]
+
+Dann startet jetzt die Rettungsmission in …
+
+FÜNF!
+VIER!
+DREI!
+ZWEI!
+EINS!
+
+LOS GEHT'S!
+
+
+ZWISCHENRUFE WÄHREND DES SPIELS
+
+[Die Zwischenrufe passend zum sichtbaren Spielstand und mit etwas Abstand
+einsetzen. Nicht jede Zeile muss verwendet werden.]
+
+[Informatik:]
+Alarm am Nordpol! Byte hat den Code wirklich gründlich durcheinandergebracht.
+
+Die ersten Aufgaben werden untersucht. Der Weihnachtsmann schöpft wieder
+Hoffnung!
+
+[Informatik:]
+Ein Fehler weniger – die Geschenke kommen langsam in die richtige Reihenfolge.
+
+[Mathematik:]
+Ein Ergebnis stimmt – der Weihnachtsmann schöpft wieder Hoffnung.
+
+Die Rentiere fragen schon zum dritten Mal nach der Flugroute.
+
+Auf der Leinwand tut sich etwas! Die Aufgaben bringen den Weihnachtsmann
+wieder einen Schritt näher zum Start.
+
+Byte behauptet, das sei alles Absicht gewesen. Das glaubt ihm hier natürlich
+niemand.
+
+Der Schlitten ist fast startklar. Naja – zumindest fast.
+
+Publikum, feuert unsere beiden Debugger an!
+
+Jetzt bloß keinen Fehler übersehen. Byte lauert auf jede Gelegenheit.
+
+Eine Aufgabe nach der anderen: Genau so wird Weihnachten gerettet.
+
+Der Weihnachtsmann schaut nervös auf die Uhr. Die Rentiere stehen schon in
+Startposition!
+
+Die Geschenke sind beinahe sortiert – oder die letzte Rechnung ist fast fertig.
+
+Noch ein Fehler könnte zwischen dem Nordpol und Weihnachten stehen!
+
+[Falls eine Lehrkraft eine Aufgabe löst:]
+Sehr gut! Ein Problem weniger für die Weihnachtswerkstatt.
+
+[Falls jemand länger feststeckt:]
+Manchmal versteckt sich die Lösung direkt vor der Nase. Schaut noch einmal
+genau hin!
+
+[Wenn beide schnell vorankommen:]
+Was für ein Kopf-an-Kopf-Rennen! Der Weihnachtsmann weiß gar nicht, wem er
+zuerst danken soll.
+
+
+SIEG
+
+[Sobald die Leinwand den Gewinner zeigt.]
+
+MODERATION:
+[Informatik:]
+Das Programm läuft! Die Route stimmt, die Geschenke sind bereit und die
+Rentiere wissen wieder, wo es langgeht!
+
+[Mathematik:]
+Alle sechs Ergebnisse stimmen! Die Rechnungen sind geschafft und der
+Weihnachtsmann kann endlich losfahren!
+
+[Namen des Gewinners nennen.]
+
+Du hast Weihnachten gerettet! Einen riesigen Applaus für
+[NAME DER GEWINNERIN / DES GEWINNERS]!
+
+[Zum Verlierer:]
+Und [NAME DER VERLIERERIN / DES VERLIERERS] darf Byte jetzt dabei helfen,
+den Nordpol-Code aufzuräumen. Byte hat bestimmt noch ein paar Kommentare
+hinterlassen.
+
+
+GLEICHSTAND
+
+[Falls beide Lehrkräfte nahezu gleichzeitig fertig werden.]
+
+MODERATION:
+Das gab es am Nordpol noch nie: Beide Lehrkräfte haben alle Aufgaben gelöst!
+
+[Namen nennen.]
+
+Weihnachten ist doppelt gerettet! Ein verdienter Doppelsieg für
+[NAME 1] und [NAME 2] – und Byte muss wohl beiden beim Aufräumen helfen!
+
+
+ABSCHLUSS
+
+MODERATION:
+Dank unserer beiden Lehrkräfte kann der Weihnachtsmann doch noch starten.
+Die Geschenke sind sortiert, die Route ist klar und die Rentiere sind bereit.
+
+Weihnachten ist gerettet! Frohe Weihnachten und einen großen Applaus für
+unsere beiden Lehrkräfte!

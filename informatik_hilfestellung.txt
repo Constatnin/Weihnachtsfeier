@@ -1,0 +1,107 @@
+INFORMATIK – HILFE ZUM DEBUGGEN
+Operation Weihnachtsmann
+
+In der Aufgabe stecken sechs kleine Fehler. Du musst das Programm nicht neu
+schreiben: Suche die fehlerhaften Stellen und ändere nur, was nötig ist.
+Nach dem Klick auf „Programm prüfen“ zeigt dir die Anzeige, welche Aufgaben
+schon stimmen.
+
+
+ZUERST: WAS BEDEUTET „SYNTAXFEHLER“?
+
+Python hat feste Schreibregeln. Ein Syntaxfehler bedeutet, dass Python den
+Code nicht einmal als gültiges Programm lesen kann. Solange dieser Fehler
+vorhanden ist, können die anderen Prüfungen noch nicht sinnvoll laufen.
+
+Gehe bei einer Syntaxmeldung so vor:
+
+1. Lies die angezeigte Zeilennummer. Der eigentliche Fehler kann auch direkt
+   in der Zeile davor liegen.
+2. Prüfe, ob alle Klammern geschlossen sind: (), [] und {}.
+3. Prüfe, ob Zeichenketten mit passenden Anführungszeichen beginnen und enden.
+4. Prüfe Doppelpunkte und Einrückungen bei Funktionen und Schleifen.
+5. In einer Bedingung wird verglichen. Ein einzelnes Gleichheitszeichen weist
+   dagegen normalerweise einen Wert zu.
+
+Beispiel:
+
+    farbe = "rot"       # weist der Variablen einen Wert zu
+    farbe == "rot"      # vergleicht zwei Werte
+
+In einer Filterbedingung muss eine Vergleichsfrage stehen, keine Zuweisung.
+Eine Listenabfrage hat grundsätzlich diese Form:
+
+    [element for element in liste if bedingung]
+
+Die Wörter „for“ und „if“ gehören zur Syntax der Listenabfrage. Prüfe, ob
+zwischen ihnen die passende Bedingung steht.
+
+
+FEHLERMELDUNGEN UNTERSCHEIDEN
+
+SyntaxError
+    Python kann die Schreibweise nicht lesen. Prüfe Zeichen, Klammern,
+    Anführungszeichen und die Reihenfolge der Teile.
+
+NameError
+    Ein verwendeter Name ist nicht bekannt. Vergleiche ihn mit den
+    Funktionsparametern und Variablennamen in der Nähe. Oft ist nur ein Wort
+    falsch geschrieben.
+
+KeyError
+    Ein Wörterbuch kennt den angefragten Schlüssel nicht. Vergleiche den
+    Schlüssel in eckigen Klammern mit den Schlüsseln in den Geschenk-Daten.
+
+Falsches Ergebnis
+    Der Code läuft vielleicht, macht aber nicht genau das Geforderte. Prüfe
+    Grenzfälle: Wird wirklich jedes Geschenk, jedes Rentier und jede Stadt
+    berücksichtigt?
+
+
+HINWEISE ZU DEN SECHS AUFGABEN
+
+1. Geschenke sortieren
+   Die Geschenke sollen alphabetisch nach dem Namen des Kindes sortiert
+   werden. Die Sortierfunktion verwendet dafür einen Schlüssel. Prüfe, ob der
+   Schlüssel wirklich im Geschenk-Eintrag vorkommt.
+
+2. Geschenke zählen
+   Die Funktion erhält die Liste als Parameter. Gezählt werden soll genau
+   diese Liste. Stimmen der Name des Parameters und der Name in der
+   Zählfunktion überein?
+
+3. Geschenke für ein Kind finden
+   Hier wird eine Listenabfrage benutzt: Jedes Geschenk wird geprüft und nur
+   passende Einträge kommen in die Ergebnisliste. Achte besonders auf die
+   Bedingung nach „if“ und darauf, dass dort verglichen wird.
+
+4. Rentiere auflisten
+   Die Funktion soll die ganze Rentierliste zurückgeben. Bei einem
+   Listenausschnitt bedeutet „bis zum Ende“ etwas anderes als „bis vor das
+   letzte Element“. Prüfe, ob wirklich alle acht Namen enthalten sind.
+
+5. Flugroute erstellen
+   Die Route beginnt am Nordpol und enthält danach jede Stadt aus der
+   übergebenen Liste. Prüfe, ob beim Zusammensetzen oder Ausschneiden der
+   Listen das letzte Element verloren geht.
+
+6. Weihnachtsnachricht erzeugen
+   Der Name soll in der Nachricht durch den übergebenen Wert ersetzt werden.
+   Python nennt eine Zeichenkette mit eingesetzten Variablen einen
+   formatierten String. Achte auf das kleine Zeichen direkt vor dem öffnenden
+   Anführungszeichen.
+
+
+KURZE DEBUGGING-STRATEGIE
+
+- Ändere immer nur eine Sache und prüfe dann erneut.
+- Beginne mit dem Syntaxfehler. Erst danach lassen sich weitere Aufgaben
+  zuverlässig testen.
+- Vergleiche Namen exakt: Python unterscheidet auch Groß- und Kleinschreibung.
+- Prüfe bei Listen, ob Anfang und Ende stimmen.
+- Wenn ein Test noch nicht besteht, lies die Aufgabenbeschreibung erneut und
+  ändere nicht vorschnell andere Funktionen.
+- Die Fortschrittsanzeige ist dein Hinweis, welche Funktion als Nächstes
+  geprüft werden sollte.
+
+Viel Erfolg – der Weihnachtsmann wartet auf eine saubere Lösung!

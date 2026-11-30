@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07130f">
+  <title>Operation Weihnachtsmann</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="lights" aria-hidden="true"></div>
+  <div class="snow" aria-hidden="true"></div>
+  <main>
+    <section id="host-screen" class="screen">
+      <div id="host-setup" class="start-screen">
+        <div class="eyebrow">Nordpol · Heiligabend · Systemalarm</div>
+        <h1>Operation<br><span>Weihnachtsmann</span></h1>
+        <p class="subtitle">Der Code ist kaputt!</p>
+        <p class="intro">Wählt ein Fach und rettet gemeinsam Weihnachten!</p>
+        <div class="subject-grid" aria-label="Fach auswählen">
+          <button type="button" class="subject-option selected" data-subject="informatik">
+            <strong>Informatik</strong><span>Sechs Fehler im Weihnachtsprogramm finden</span>
+          </button>
+          <button type="button" class="subject-option" data-subject="mathematik">
+            <strong>Mathematik</strong><span>Aufgaben auf Papier lösen</span>
+          </button>
+          <button type="button" class="subject-option" data-subject="geografie">
+            <strong>Geografie</strong><span>Polarmission: Schnee retten</span>
+          </button>
+          <button type="button" class="subject-option" data-subject="geschichte">
+            <strong>Geschichte</strong><span>Zeitreise durch Weihnachtsbräuche</span>
+          </button>
+        </div>
+        <button id="create-game" class="primary-button">Leinwand-Spiel einrichten</button>
+        <div class="start-foot">Dieser Bildschirm ist die Live-Leinwand für beide Spieler.</div>
+      </div>
+
+      <div id="host-lobby" class="host-page hidden">
+        <div class="eyebrow">Leinwand · Wartet auf die Lehrkräfte</div>
+        <h1>Mit der Runde verbinden</h1>
+        <p class="intro">Beide Lehrkräfte öffnen die angezeigte Adresse auf ihrem eigenen Computer und geben diesen Raumcode ein.</p>
+        <div id="join-urls" class="join-urls"></div>
+        <p id="host-equipment" class="equipment-note hidden"></p>
+        <div class="room-code"><span>Raumcode</span><strong id="room-code">--------</strong></div>
+        <div class="host-players">
+          <div class="host-player"><span>Lehrkraft 1</span><strong id="lobby-player1">Wartet auf Beitritt …</strong></div>
+          <div class="host-player"><span>Lehrkraft 2</span><strong id="lobby-player2">Wartet auf Beitritt …</strong></div>
+        </div>
+        <button id="begin-game" class="primary-button" disabled>Countdown starten</button>
+        <p id="host-lobby-status" class="status">Die Runde startet, sobald beide verbunden sind.</p>
+      </div>
+
+      <div id="host-live" class="host-page hidden">
+        <header class="game-header">
+          <div><div class="eyebrow">Nordpol-System · Live-Übertragung</div><h1>Operation Weihnachtsmann</h1><span id="host-subject-name" class="player-label"></span></div>
+          <div id="host-countdown" class="countdown">5</div>
+          <div id="host-story" class="story">Die Lehrkräfte bereiten sich vor …</div>
+        </header>
+        <div class="host-live-label">LIVE · Fortschritt wird automatisch aktualisiert</div>
+        <div id="host-math-tasks" class="math-task-board hidden">
+          <h2>Mathe-Aufgaben</h2>
+          <ol id="host-math-task-list"></ol>
+        </div>
+        <div id="host-geography-tasks" class="math-task-board hidden">
+          <h2>Polarmission: Schnee retten</h2>
+          <p>Byte hat die Nordpol-Klimakarte durcheinandergebracht. Löst die fünf Fragen und helft dem Weihnachtsmann, die Route sicher zu planen.</p>
+          <ol id="host-geography-task-list"></ol>
+        </div>
+        <div id="host-history-tasks" class="math-task-board hidden">
+          <h2>Zeitreise durch die Weihnachtsgeschichte</h2>
+          <p>Byte hat die historischen Quellen durcheinandergebracht. Wer ordnet Nikolaus, Adventskranz und Weihnachtsbaum richtig ein?</p>
+          <ol id="host-history-task-list"></ol>
+        </div>
+        <div class="players">
+          <article class="player-panel">
+            <div class="player-heading">
+              <div><span class="player-label">Lehrkraft 1</span><h2 id="screen-name-player1">Wartet …</h2></div>
+              <div class="score"><strong id="screen-score-player1">0/6</strong><span>richtig</span></div>
+            </div>
+            <div class="progress-track"><div id="screen-progress-player1" class="progress-fill"></div></div>
+            <div id="screen-activity-player1" class="screen-activity">Wartet auf Beitritt</div>
+            <div id="screen-checks-player1" class="check-list"></div>
+            <pre id="screen-errors-player1" class="error-output hidden"></pre>
+          </article>
+          <article class="player-panel">
+            <div class="player-heading">
+              <div><span class="player-label">Lehrkraft 2</span><h2 id="screen-name-player2">Wartet …</h2></div>
+              <div class="score"><strong id="screen-score-player2">0/6</strong><span>richtig</span></div>
+            </div>
+            <div class="progress-track"><div id="screen-progress-player2" class="progress-fill"></div></div>
+            <div id="screen-activity-player2" class="screen-activity">Wartet auf Beitritt</div>
+            <div id="screen-checks-player2" class="check-list"></div>
+            <pre id="screen-errors-player2" class="error-output hidden"></pre>
+          </article>
+        </div>
+        <div id="host-winner" class="host-winner hidden">
+          <h2 id="host-winner-title">Weihnachten ist gerettet!</h2>
+          <p id="host-winner-message"></p>
+          <pre id="host-output" class="output hidden"></pre>
+          <button id="new-game" class="primary-button">Neue Runde</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="teacher-screen" class="screen hidden">
+      <div id="teacher-join" class="start-screen">
+        <div class="eyebrow">Nordpol · Spieler-Verbindung</div>
+        <h1>Operation<br><span>Weihnachtsmann</span></h1>
+        <p class="subtitle">Als Lehrkraft beitreten</p>
+        <form id="join-form" class="name-form join-form">
+          <label>Raumcode<input id="join-code" maxlength="8" placeholder="8-stelliger Code" required></label>
+          <label>Dein Name<input id="join-name" maxlength="32" placeholder="Name" required></label>
+          <button class="primary-button" type="submit">Mitspielen</button>
+        </form>
+        <p id="join-error" class="error-message"></p>
+      </div>
+
+      <div id="teacher-game" class="teacher-game hidden">
+        <header class="game-header">
+          <div><div class="eyebrow"><span id="teacher-subject-name">Lehrkraft</span> · <span id="teacher-room"></span></div><h1 id="teacher-name">Debugging</h1></div>
+          <div id="teacher-countdown" class="countdown">…</div>
+          <div id="teacher-story" class="story">Wartet auf den Start der Leinwand.</div>
+        </header>
+        <div class="teacher-opponent">
+          <span>Gegner</span><strong id="opponent-name">Wartet auf Beitritt</strong>
+          <span id="opponent-score">0/6 Aufgaben</span>
+        </div>
+        <div class="player-panel teacher-panel">
+          <div class="player-heading">
+            <div><span class="player-label">Dein Fortschritt</span><h2 id="teacher-score">0/6 Aufgaben</h2></div>
+            <span id="teacher-status" class="status">Wartet auf den Countdown …</span>
+          </div>
+          <div class="progress-track"><div id="teacher-progress" class="progress-fill"></div></div>
+          <div id="teacher-code-mode">
+          <div class="code-editor-wrap">
+            <div class="line-gutter" aria-hidden="true"><div id="teacher-lines" class="line-numbers">1</div></div>
+            <textarea id="teacher-code" class="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Dein Python-Code"></textarea>
+          </div>
+          <div class="action-row"><button id="run-program" class="run-button" disabled>Programm prüfen <span>▶</span></button></div>
+          <div id="teacher-checks" class="check-list" aria-live="polite"></div>
+          <pre id="teacher-errors" class="error-output hidden" aria-live="polite"></pre>
+          <p id="teacher-hint-timer" class="hint-timer"></p>
+          </div>
+          <div id="teacher-math-mode" class="hidden">
+            <p class="math-instructions">Nutze Papier, Stift und Taschenrechner. Trage danach jeweils nur das Ergebnis ein. Brüche oder Dezimalzahlen sind möglich.</p>
+            <form id="math-answer-form">
+              <div id="teacher-math-task-list" class="math-task-list"></div>
+              <button id="submit-math" class="run-button" type="submit" disabled>Antworten prüfen <span>✓</span></button>
+            </form>
+            <p id="math-feedback" class="math-feedback" aria-live="polite"></p>
+          </div>
+          <div id="teacher-geography-mode" class="hidden">
+            <p class="math-instructions">Polarmission: Beantworte fünf kurze Karten- und Klimafragen. Wähle pro Frage eine Antwort und prüfe sie. Die richtige Auswahl wird nicht verraten.</p>
+            <form id="geography-answer-form">
+              <div id="teacher-geography-task-list" class="geo-task-list"></div>
+              <button id="submit-geography" class="run-button" type="submit" disabled>Antworten prüfen <span>✓</span></button>
+            </form>
+            <p id="geography-feedback" class="math-feedback" aria-live="polite"></p>
+          </div>
+          <div id="teacher-history-mode" class="hidden">
+            <p class="math-instructions">Zeitreise: Löse fünf kurze Fragen zu historischen Personen, Weihnachtsbräuchen und Quellenkritik. Wähle pro Frage eine Antwort und prüfe sie. Falsche Antworten kannst du korrigieren.</p>
+            <form id="history-answer-form">
+              <div id="teacher-history-task-list" class="geo-task-list"></div>
+              <button id="submit-history" class="run-button" type="submit" disabled>Antworten prüfen <span>✓</span></button>
+            </form>
+            <p id="history-feedback" class="math-feedback" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="teacher-winner" class="winner-screen hidden" aria-live="assertive">
+        <div class="confetti" aria-hidden="true">✦ ❄ ✧ ❄ ✦ ❄ ✧</div>
+        <div class="eyebrow">Nordpol-Systemstatus · Mission abgeschlossen</div>
+        <h1 id="teacher-winner-title">Weihnachten ist gerettet!</h1>
+        <div id="teacher-winner-name" class="winner-name"></div>
+        <p id="teacher-winner-message" class="winner-message"></p>
+        <pre id="teacher-output" class="output hidden"></pre>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
