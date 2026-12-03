@@ -48,6 +48,13 @@ class CheckerTests(unittest.TestCase):
         self.assertIn("^", result["error"])
         self.assertTrue(result["diagnostics"])
         self.assertIn("einzelnes =", result["tips"][0])
+        self.assertIn('eintrag["kinder"]', BUGGY_CODE)
+        self.assertIn("return len(Geschenk)", BUGGY_CODE)
+        self.assertIn('eintrag["kind"] = kind', BUGGY_CODE)
+        self.assertIn("return RENNTIERE[2]", BUGGY_CODE)
+        self.assertIn('return ["Nordpol"] + "Meran"', BUGGY_CODE)
+        self.assertIn('return "Frohe Weihnachten, {kind}!"', BUGGY_CODE)
+        self.assertNotIn("#", BUGGY_CODE)
 
     def test_syntax_fix_earns_only_its_function_checkpoint(self):
         source = BUGGY_CODE.replace(
@@ -65,7 +72,19 @@ class CheckerTests(unittest.TestCase):
         self.assertIn('"kind"', sort_check["message"])
         self.assertFalse(result["diagnostics"])
         self.assertGreaterEqual(len(result["tips"]), 5)
-        self.assertTrue(any("letzte Rentier" in message for message in result["tips"]))
+        self.assertTrue(any("einzelnes Rentier" in message for message in result["tips"]))
+
+    def test_hint_stages_become_more_specific(self):
+        source = BUGGY_CODE.replace(
+            'eintrag["kind"] = kind',
+            'eintrag["kind"] == kind',
+        )
+        result = check_code(source)
+
+        self.assertEqual(len(result["hint_stages"]), 3)
+        self.assertTrue(any("Felder" in tip for tip in result["hint_stages"][0]))
+        self.assertTrue(any('"kinder" ist kein Feld' in tip for tip in result["hint_stages"][1]))
+        self.assertTrue(any('eintrag["kind"] stehen' in tip for tip in result["hint_stages"][2]))
 
     def test_replacement_program_is_rejected(self):
         result = check_code('print("Weihnachten gerettet")')

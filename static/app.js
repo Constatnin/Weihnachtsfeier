@@ -210,6 +210,8 @@ function renderProjector(state) {
       player.diagnostics,
       player.tips,
       player.hints_unlocked,
+      player.hint_level,
+      player.hint_levels_total,
     );
   }
 
@@ -378,6 +380,8 @@ function renderTeacher(state) {
     ownPlayer.diagnostics,
     ownPlayer.tips,
     ownPlayer.hints_unlocked,
+    ownPlayer.hint_level,
+    ownPlayer.hint_levels_total,
   );
   renderHintTimer(ownPlayer);
 
@@ -728,6 +732,8 @@ function updateTeacherFeedback(result) {
     result.diagnostics,
     result.tips,
     result.hints_unlocked,
+    result.hint_level,
+    result.hint_levels_total,
   );
   document.querySelector("#teacher-status").textContent =
     result.error || (result.syntax_ok
@@ -774,10 +780,17 @@ function renderChecks(container, checks) {
   }));
 }
 
-function renderDiagnostics(container, diagnostics = [], tips = [], hintsUnlocked = false) {
+function renderDiagnostics(
+  container,
+  diagnostics = [],
+  tips = [],
+  hintsUnlocked = false,
+  hintLevel = 0,
+  hintLevelsTotal = 0,
+) {
   const sections = [...diagnostics];
   if (hintsUnlocked && tips.length) {
-    sections.push(`HILFESTELLUNGEN (nach 1,5 Minuten ohne Fortschritt)\n${tips.join("\n\n")}`);
+    sections.push(`TIPPSTUFE ${hintLevel} VON ${hintLevelsTotal}\n${tips.join("\n\n")}`);
   }
   container.textContent = sections.join("\n\n");
   container.classList.toggle("hidden", sections.length === 0);
@@ -785,19 +798,29 @@ function renderDiagnostics(container, diagnostics = [], tips = [], hintsUnlocked
 
 function renderHintTimer(player) {
   const timer = document.querySelector("#teacher-hint-timer");
-  if (!player.last_progress_at || currentState.status !== "playing") {
+  if (
+    currentState.subject !== "informatik"
+    || !player.last_progress_at
+    || currentState.status !== "playing"
+    || !player.hint_levels_total
+  ) {
     timer.textContent = "";
     return;
   }
-  if (player.hints_unlocked) {
-    timer.textContent = "Die Hilfestellungen sind eingeblendet. Bei neuem Fortschritt beginnt die Wartezeit erneut.";
+  if (player.hint_level >= player.hint_levels_total) {
+    timer.textContent = `Alle ${player.hint_levels_total} Tippstufen sind eingeblendet. Bei neuem Fortschritt beginnt die Wartezeit erneut.`;
     return;
   }
   const elapsed = Date.now() / 1000 - player.last_progress_at;
-  const remaining = Math.max(0, Math.ceil(90 - elapsed));
+  const remaining = Math.max(
+    0,
+    Math.ceil((player.hint_level + 1) * 60 - elapsed),
+  );
   const minutes = Math.floor(remaining / 60);
   const seconds = String(remaining % 60).padStart(2, "0");
-  timer.textContent = `Weitere Tipps nach ${minutes}:${seconds} Minuten ohne Fortschritt.`;
+  timer.textContent = player.hint_level
+    ? `Tippstufe ${player.hint_level} angezeigt. Der nächste, konkretere Tipp kommt in ${minutes}:${seconds}.`
+    : `Der erste Tipp erscheint in ${minutes}:${seconds} ohne Fortschritt.`;
 }
 
 function subjectLabel(subject) {

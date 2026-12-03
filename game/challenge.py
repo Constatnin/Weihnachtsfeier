@@ -1,4 +1,4 @@
-"""Short Christmas challenge and its trusted reference solution."""
+"""Christmas debugging challenge and its trusted reference solution."""
 
 REFERENCE_CODE = '''GESCHENKE = [
     {"kind": "Mia", "geschenk": "Puppe"},
@@ -66,7 +66,7 @@ CHECKS = [
     (
         "anzahl_geschenke",
         "Geschenke richtig zählen",
-        'Fehler: len() verwendet den Namen "geschenk", den es in der Funktion '
+        'Fehler: len() verwendet den Namen "Geschenk", den es in der Funktion '
         'nicht gibt. Der Parameter für die Liste heißt "geschenke".',
     ),
     (
@@ -78,14 +78,14 @@ CHECKS = [
     (
         "rentier_liste",
         "Alle acht Rentiere anzeigen",
-        "Fehler: Der Listenausschnitt lässt das letzte Rentier weg. Prüfe, "
-        "wie ein negativer Endindex bei einer Liste funktioniert.",
+        "Fehler: rentier_liste gibt nur ein einzelnes Rentier zurück. Die "
+        "Aufgabe erwartet die vollständige Liste.",
     ),
     (
         "flugroute",
         "Alle Städte in die Flugroute aufnehmen",
-        "Fehler: Beim Erstellen der Route wird die letzte Stadt abgeschnitten. "
-        "Die Route muss jede übergebene Stadt enthalten.",
+        "Fehler: In der Flugroute wird eine Liste mit einem einzelnen Text "
+        "verbunden. Verwende die übergebene Liste staedte.",
     ),
     (
         "nachricht",
@@ -95,13 +95,46 @@ CHECKS = [
     ),
 ]
 
+HINT_STAGES = {
+    "sortiere_geschenke": [
+        "Prüfe, welche Felder die Einträge in GESCHENKE tatsächlich haben.",
+        'Der Name des Kindes steht im Feld "kind"; "kinder" ist kein Feld.',
+        'Im Sortierschlüssel muss eintrag["kind"] stehen.',
+    ],
+    "anzahl_geschenke": [
+        "Vergleiche den Namen in len(...) mit dem Parameter der Funktion.",
+        "Python unterscheidet Groß- und Kleinschreibung; der Parameter heißt geschenke.",
+        "Zähle die übergebene Liste: return len(geschenke).",
+    ],
+    "geschenke_fuer": [
+        "In einer if-Bedingung muss geprüft werden, ob zwei Werte gleich sind.",
+        "Ein einzelnes = weist zu; für den Vergleich brauchst du ==.",
+        'Schreibe: eintrag["kind"] == kind.',
+    ],
+    "rentier_liste": [
+        "Die Funktion soll eine Liste zurückgeben, nicht einen einzelnen Namen.",
+        "Der Index [2] wählt nur das dritte Rentier aus.",
+        "Gib RENNTIERE ohne Index zurück (oder erstelle eine Kopie davon).",
+    ],
+    "flugroute": [
+        "Die Route soll mit Nordpol beginnen und danach alle Städte enthalten.",
+        "Du verbindest gerade eine Liste mit einem Text. staedte ist bereits eine Liste.",
+        'Verwende: return ["Nordpol"] + staedte.',
+    ],
+    "nachricht": [
+        "Achte darauf, ob Python den Platzhalter im Text wirklich ersetzt.",
+        'Der Text enthält "{kind}", ist aber kein f-String.',
+        'Beginne den String mit f: return f"Frohe Weihnachten, {kind}!".',
+    ],
+}
+
 _BUG_PATCHES = [
     ('key=lambda eintrag: eintrag["kind"]',
      'key=lambda eintrag: eintrag["kinder"]'),
-    ("return len(geschenke)", "return len(geschenk)"),
+    ("return len(geschenke)", "return len(Geschenk)"),
     ('eintrag["kind"] == kind', 'eintrag["kind"] = kind'),
-    ("return RENNTIERE[:]", "return RENNTIERE[:-1]"),
-    ('return ["Nordpol"] + staedte', 'return ["Nordpol"] + staedte[:-1]'),
+    ("return RENNTIERE[:]", "return RENNTIERE[2]"),
+    ('return ["Nordpol"] + staedte', 'return ["Nordpol"] + "Meran"'),
     ('return f"Frohe Weihnachten, {kind}!"',
      'return "Frohe Weihnachten, {kind}!"'),
 ]

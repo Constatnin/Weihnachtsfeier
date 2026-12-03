@@ -63,7 +63,7 @@ class GameApiTests(unittest.IsolatedAsyncioTestCase):
             )
         self.assertEqual(error.exception.status_code, 403)
 
-    async def test_hints_appear_after_ninety_seconds_without_progress(self):
+    async def test_hints_advance_every_minute_without_progress(self):
         room_code, left, _ = await self._join_both()
         await server.begin_game(server.RoomRequest(room_code=room_code))
         server._active_game["status"] = "playing"
@@ -81,11 +81,25 @@ class GameApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(initial["tips"], [])
         self.assertIn("SyntaxError", initial["diagnostics"][0])
 
+        player["last_progress_at"] = time.time() - server.HINT_DELAY_SECONDS + 1
+        state = await server.game_state(room_code)
+        player_state = state["players"][0]
+        self.assertFalse(player_state["hints_unlocked"])
+        self.assertEqual(player_state["tips"], [])
+
         player["last_progress_at"] = time.time() - server.HINT_DELAY_SECONDS - 1
         state = await server.game_state(room_code)
         player_state = state["players"][0]
         self.assertTrue(player_state["hints_unlocked"])
-        self.assertTrue(any("Bedingung" in tip for tip in player_state["tips"]))
+        self.assertEqual(player_state["hint_level"], 1)
+        self.assertTrue(any("markierte Zeile" in tip for tip in player_state["tips"]))
+
+        player["last_progress_at"] = time.time() - 2 * server.HINT_DELAY_SECONDS - 1
+        state = await server.game_state(room_code)
+        player_state = state["players"][0]
+        self.assertEqual(player_state["hint_level"], 2)
+        self.assertTrue(any("== verglichen" in tip for tip in player_state["tips"]))
+        self.assertFalse(any(check["message"] for check in player_state["checks"]))
 
         source = BUGGY_CODE.replace(
             'eintrag["kind"] = kind',
@@ -99,7 +113,13 @@ class GameApiTests(unittest.IsolatedAsyncioTestCase):
         state = await server.game_state(room_code)
         player_state = state["players"][0]
         self.assertTrue(player_state["hints_unlocked"])
-        self.assertTrue(any('"kinder"' in tip for tip in player_state["tips"]))
+        self.assertTrue(any("Felder" in tip for tip in player_state["tips"]))
+        self.assertFalse(player_state["checks"][0]["message"])
+
+        player["last_progress_at"] = time.time() - 3 * server.HINT_DELAY_SECONDS - 1
+        state = await server.game_state(room_code)
+        player_state = state["players"][0]
+        self.assertEqual(player_state["hint_level"], 3)
         self.assertTrue(player_state["checks"][0]["message"])
 
     async def test_progress_resets_hint_delay_and_hides_task_hints(self):

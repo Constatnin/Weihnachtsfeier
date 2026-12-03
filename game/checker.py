@@ -8,7 +8,7 @@ import ast
 import copy
 import operator
 
-from game.challenge import CHECKS, REFERENCE_CODE
+from game.challenge import CHECKS, HINT_STAGES, REFERENCE_CODE
 
 _REFERENCE_TREE = ast.parse(REFERENCE_CODE)
 _REFERENCE_FUNCTIONS = {
@@ -573,6 +573,24 @@ def _function_passes(function, cases, functions):
         return False
 
 
+def _hint_stages_for_checks(checks):
+    failed_checks = [
+        check for check in checks if not check["passed"]
+    ]
+    stage_count = max(
+        (len(HINT_STAGES[check["name"]]) for check in failed_checks),
+        default=0,
+    )
+    return [
+        [
+            f'{check["title"]}: {HINT_STAGES[check["name"]][stage]}'
+            for check in failed_checks
+            if stage < len(HINT_STAGES[check["name"]])
+        ]
+        for stage in range(stage_count)
+    ]
+
+
 def check_code(source):
     if len(source) > _MAX_SOURCE_LENGTH:
         message = "Der Code ist zu lang (maximal 12.000 Zeichen)."
@@ -585,6 +603,7 @@ def check_code(source):
             "diagnostics": [message],
             "syntax_error": None,
             "tips": [],
+            "hint_stages": [],
             "integrity_error": False,
         }
 
@@ -604,6 +623,11 @@ def check_code(source):
                 "Prüfe diese Zeile und die Zeile davor. In einer Bedingung wird "
                 "verglichen (==); ein einzelnes = weist einen Wert zu. Kontrolliere "
                 "auch Klammern, Anführungszeichen und Doppelpunkte."
+            ],
+            "hint_stages": [
+                ["Prüfe die markierte Zeile und die Zeile davor."],
+                ["In einer Bedingung wird mit == verglichen; ein einzelnes = weist zu."],
+                ["Ersetze das einzelne = in der Filterbedingung durch ==."],
             ],
             "integrity_error": False,
         }
@@ -656,6 +680,12 @@ def check_code(source):
     ]
     if scaffold_error:
         tips.insert(0, scaffold_error)
+    hint_stages = _hint_stages_for_checks(checks)
+    if scaffold_error:
+        hint_stages = [
+            [scaffold_error] + stage
+            for stage in hint_stages
+        ]
     return {
         "syntax_ok": True,
         "repairs": repairs,
@@ -665,5 +695,6 @@ def check_code(source):
         "diagnostics": [],
         "syntax_error": None,
         "tips": tips,
+        "hint_stages": hint_stages,
         "integrity_error": not scaffold_matches,
     }

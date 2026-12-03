@@ -53,3 +53,5 @@ Veröffentliche den Server nicht im Internet; verwende ihn nur in einem vertraue
 - **Geschichte:** Fünf Fragen in der „Zeitreise durch die Weihnachtsgeschichte“.
 
 In allen Fächern gewinnt, wer zuerst alle Aufgaben richtig löst. Die Lösungen werden nicht an die Browser übertragen.
+
+Im Informatikspiel wird nur der Syntaxfehler sofort markiert. Bei einer Minute ohne Fortschritt erscheint jeweils die nächste, konkretere Tippstufe. Jeder neu gelöste Teil setzt den Tipp-Timer zurück.

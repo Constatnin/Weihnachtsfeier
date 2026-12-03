@@ -12,27 +12,27 @@ RENNTIERE = [
 
 
 def sortiere_geschenke(geschenke):
-    return sorted(geschenke, key=lambda eintrag: eintrag["kind"])
+    return sorted(geschenke, key=lambda eintrag: eintrag["kinder"]) #kind nicht kinder
 
 
 def anzahl_geschenke(geschenke):
-    return len(geschenke)
+    return len(Gschenk) #geschenke nicht Geschenk
 
 
 def geschenke_fuer(geschenke, kind):
-    return [eintrag for eintrag in geschenke if eintrag["kind"] == kind]
+    return [eintrag for eintrag in geschenke if eintrag["kind"] == kind] #=
 
 
 def rentier_liste():
-    return RENNTIERE
+    return RENNTIERE[2] #[2] löschen
 
 
 def flugroute(staedte):
-    return ["Nordpol"] + staedte
+    return ["Nordpol"] + "Meran" # alle Staedte übergeben 
 
 
 def nachricht(kind):
-    return "Frohe Weihnachten, "+kind+"!"
+    return f"Frohe Weihnachten, {kind}!" #f string 
 
 
 def main():

@@ -24,7 +24,7 @@ from game.math_challenge import MATH_TASKS
 ROOT = Path(__file__).resolve().parent
 PORT = 8000
 TIE_WINDOW_SECONDS = 0.5
-HINT_DELAY_SECONDS = 90
+HINT_DELAY_SECONDS = 60
 _INITIAL_CHALLENGE_RESULT = check_code(BUGGY_CODE)
 app = FastAPI(title="Operation Weihnachtsmann")
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
@@ -158,6 +158,12 @@ async def create_game(request: CreateGameRequest):
                         else []
                     ),
                     "hints_unlocked": False,
+                    "hint_level": 0,
+                    "hint_stages": (
+                        _INITIAL_CHALLENGE_RESULT["hint_stages"]
+                        if request.subject == "informatik"
+                        else []
+                    ),
                     "last_progress_at": None,
                     "math_results": [False] * len(MATH_TASKS),
                     "geography_results": [False] * len(GEOGRAPHY_TASKS),
@@ -560,6 +566,7 @@ def _check_player_code(player, code):
     player["checks"] = result["checks"]
     player["syntax_error"] = result["syntax_error"]
     player["tips"] = result["tips"]
+    player["hint_stages"] = result["hint_stages"]
     player["diagnostics"] = (
         [result["syntax_error"]] if result["syntax_error"] else []
     )
@@ -570,22 +577,36 @@ def _check_player_code(player, code):
 
 def _refresh_player_hints(player):
     last_progress_at = player["last_progress_at"]
-    if (
-        not player["hints_unlocked"]
-        and last_progress_at is not None
-        and time.time() - last_progress_at >= HINT_DELAY_SECONDS
-    ):
-        player["hints_unlocked"] = True
+    stages = player.get("hint_stages", [])
+    if last_progress_at is None or not stages:
+        player["hint_level"] = 0
+        player["hints_unlocked"] = False
+        return
+    elapsed = max(0, time.time() - last_progress_at)
+    player["hint_level"] = min(
+        len(stages),
+        int(elapsed // HINT_DELAY_SECONDS),
+    )
+    player["hints_unlocked"] = player["hint_level"] > 0
 
 
 def _player_feedback(player, result):
     _refresh_player_hints(player)
+    visible_tips = (
+        player["hint_stages"][player["hint_level"] - 1]
+        if player["hint_level"]
+        else []
+    )
     checks = [
         {
             "name": check["name"],
             "title": check["title"],
             "passed": check["passed"],
-            "message": check["message"] if player["hints_unlocked"] else "",
+            "message": (
+                check["message"]
+                if player["hint_level"] >= len(player["hint_stages"])
+                else ""
+            ),
         }
         for check in result["checks"]
     ]
@@ -604,7 +625,9 @@ def _player_feedback(player, result):
             else ([result["error"]] if result["error"] and player["hints_unlocked"] else [])
         ),
         "hints_unlocked": player["hints_unlocked"],
-        "tips": player["tips"] if player["hints_unlocked"] else [],
+        "hint_level": player["hint_level"],
+        "hint_levels_total": len(player["hint_stages"]),
+        "tips": visible_tips,
     }
 
 
@@ -670,13 +693,23 @@ def _public_state(game):
                         "name": check["name"],
                         "title": check["title"],
                         "passed": check["passed"],
-                        "message": check["message"] if slot["hints_unlocked"] else "",
+                        "message": (
+                            check["message"]
+                            if slot["hint_level"] >= len(slot["hint_stages"])
+                            else ""
+                        ),
                     }
                     for check in slot["checks"]
                 ],
                 "diagnostics": slot["diagnostics"],
                 "hints_unlocked": slot["hints_unlocked"],
-                "tips": slot["tips"] if slot["hints_unlocked"] else [],
+                "hint_level": slot["hint_level"],
+                "hint_levels_total": len(slot["hint_stages"]),
+                "tips": (
+                    slot["hint_stages"][slot["hint_level"] - 1]
+                    if slot["hint_level"]
+                    else []
+                ),
                 "last_progress_at": slot["last_progress_at"],
                 "activity": slot["activity"],
             }
